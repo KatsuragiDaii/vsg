@@ -1,0 +1,1 @@
+import{e as r,z as s,b as l,i as o,k as i,q as u,S as c,t as m,w as f}from"./web-DUor_dFZ.js";var g=m("<div>");function h(t){const[n,a]=r(!1);return s(()=>{a(!0)}),l(c,{get when(){return n()},get children(){var e=o(g);return i(e,()=>t.children),u(()=>f(e,`min-h-full min-w-0 w-full px-4 py-2 ${t.bg||"bg-gray-100"}`)),e}})}export{h as C};

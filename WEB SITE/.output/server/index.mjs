@@ -1,0 +1,23 @@
+import process from 'node:process';globalThis._importMeta_={url:import.meta.url,env:process.env};export { a as default } from './chunks/nitro/node-server.mjs';
+import 'node:http';
+import 'node:https';
+import './chunks/_/nitro.mjs';
+import 'node:zlib';
+import 'node:stream';
+import 'node:buffer';
+import 'node:util';
+import 'node:url';
+import 'node:net';
+import 'node:fs';
+import 'node:path';
+import 'vinxi/lib/invariant';
+import 'vinxi/lib/path';
+import 'node:async_hooks';
+import 'seroval';
+import 'seroval-plugins/web';
+import 'solid-js';
+import 'solid-js/web';
+import 'solid-js/web/storage';
+import 'solid-js/store';
+import 'socket.io-client';
+//# sourceMappingURL=index.mjs.map

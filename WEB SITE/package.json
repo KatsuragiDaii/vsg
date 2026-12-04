@@ -1,0 +1,39 @@
+{
+  "name": "web-tel-u",
+  "type": "module",
+  "scripts": {
+    "dev": "vinxi dev --port 3081",
+    "build": "vinxi build",
+    "start": "vinxi start --port 3081",
+    "test:plts-model": "node --test tests/plts-model.test.mjs",
+    "test:pltmh-model": "node --test tests/pltmh-model.test.mjs",
+    "test:pltmh-interlock": "node --test tests/pltmh-interlock.test.mjs",
+    "test:pltb-model": "node --test tests/pltb-model.test.mjs",
+    "test:device-log": "node --test tests/device-log.test.mjs",
+    "test:smartgrid": "node --test tests/smartgrid.test.mjs",
+    "test:virtual-grid": "node --test tests/virtual-grid.test.mjs",
+    "test:connected-grid": "node --test tests/connected-grid.test.mjs"
+  },
+  "dependencies": {
+    "@solidjs/router": "^0.15.0",
+    "@solidjs/start": "^1.0.10",
+    "apexcharts": "^4.3.0",
+    "moment-timezone": "^0.5.46",
+    "socket.io-client": "^4.8.1",
+    "solid-apexcharts": "^0.4.0",
+    "solid-app-router": "^0.4.2",
+    "solid-js": "^1.9.2",
+    "solid-toast": "^0.5.0",
+    "three": "^0.186.0",
+    "vinxi": "^0.4.3"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "tailwindcss-animate": "^1.0.7"
+  }
+}

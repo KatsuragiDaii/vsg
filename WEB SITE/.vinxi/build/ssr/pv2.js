@@ -1,0 +1,1 @@
+import{createComponent as t}from"solid-js/web";import{N as r}from"./assets/components-SsghoEtJ.js";import"solid-js";import"./assets/routing-CPHHXbp7.js";function a(){return t(r,{href:"/plts"})}export{a as default};

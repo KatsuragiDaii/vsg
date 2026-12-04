@@ -1,0 +1,18 @@
+[
+    { "attr": "voltage", "field": "VOLTAGE", "dataType": "float", "isDB": true },
+    { "attr": "current", "field": "CURRENT", "dataType": "float", "isDB": true },
+    { "attr": "Pressure", "field": "PRESSURE", "dataType": "float", "isDB": true },
+    { "attr": "pumpSpeed", "field": "SPEED", "dataType": "float", "isDB": true },
+    { "attr": "flow", "field": "PLTMH_FLOW", "dataType": "float", "isDB": true },
+    { "attr": "rpm", "field": "PLTMH_RPM", "dataType": "float", "isDB": true },
+
+    { "attr": "peltonButton", "field": "PLTMH_SOL_PELTON", "dataType": "int" },
+    { "attr": "kaplanButton", "field": "PLTMH_SOL_KAPLAN", "dataType": "int" },
+    { "attr": "francisButton", "field": "PLTMH_SOL_FRANCIS", "dataType": "int" },
+    { "attr": "crossButton", "field": "PLTMH_SOL_CROSS", "dataType": "int" },
+
+    { "attr": "PumpUp", "field": "POMP_UP", "dataType": "int" },
+    { "attr": "PumpDown", "field": "POMP_DOWN", "dataType": "int" }
+
+
+]

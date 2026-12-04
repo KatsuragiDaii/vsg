@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The shell owns the viewport; only main content and a tall sidebar scroll.
+   Lock both document elements to prevent trackpad scroll chaining/rubber-band
+   overscroll from moving the entire app and exposing the background below it. */
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+html,
+body {
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #f0f0f0;
+}
+
+.sisgrid-shell {
+  /* Keep the shell anchored even when focus/scrollIntoView moves the document. */
+  position: fixed;
+  inset: 0;
+  height: 100vh; /* Fallback for browsers without dynamic viewport units. */
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.sisgrid-page-scroll {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: none;
+}
+
+/* ---------- Slider kontrol simulator (SliderControl.jsx) ----------
+   Bagian terisi dibuat dari gradient; lebarnya diatur lewat variabel --fill
+   (persen) yang diisi dari komponen. */
+.sisgrid-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    #004d5c 0%,
+    #004d5c var(--fill, 50%),
+    #e6e6e6 var(--fill, 50%),
+    #e6e6e6 100%
+  );
+}
+
+.sisgrid-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #004d5c;
+  border: 0;
+  cursor: pointer;
+}
+
+.sisgrid-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #004d5c;
+  border: 0;
+  cursor: pointer;
+}
+
+.sisgrid-range:focus-visible {
+  box-shadow: 0 0 0 3px rgba(0, 77, 92, 0.3);
+}
+
+/* ---------- Animasi simulator (SimulatorFallback*.jsx) ---------- */
+@keyframes sim-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sim-flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+@keyframes sim-heat {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* Berputar mengelilingi titik pusat kipas; transform-origin dan durasi diatur dari komponen */
+.sim-spin {
+  transform-box: view-box;
+  animation: sim-spin linear infinite;
+}
+
+.sim-heat {
+  animation: sim-heat 1.6s ease-in-out infinite;
+}
+
+/* Garis aliran udara (SimulatorFallbackWind.jsx): garis putus-putus yang bergeser searah aliran */
+.sim-flow {
+  stroke-dasharray: 9 9;
+  animation: sim-flow linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sim-spin,
+  .sim-heat,
+  .sim-flow {
+    animation: none;
+  }
+}
+
+/* Penanda sesaat pada kontrol yang terkait dengan bagian model 3D yang diklik (halaman /plts) */
+@keyframes ctl-flash {
+  0%, 60% {
+    outline-color: rgba(0, 150, 168, 0.95);
+  }
+  100% {
+    outline-color: rgba(0, 150, 168, 0);
+  }
+}
+
+.ctl-flash {
+  outline: 3px solid rgba(0, 150, 168, 0.95);
+  outline-offset: 4px;
+  animation: ctl-flash 1.6s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctl-flash {
+    animation: none;
+  }
+}
